@@ -1,0 +1,63 @@
+---
+const { label, title, subtitle, image } = Astro.props;
+---
+
+<header class="mb-14">
+  {image ? (
+    <!-- Image header with text overlay at bottom -->
+    <div class="relative rounded-xl overflow-hidden">
+      <img
+        src={image}
+        alt={title}
+        class="w-full h-64 md:h-80 object-cover"
+      />
+
+      <!-- Gradient overlay for text readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+      <!-- Text at bottom -->
+      <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+        {label && (
+          <p class="text-sm text-gray-300 mb-2">
+            {label}
+          </p>
+        )}
+
+        <h1 class="text-3xl md:text-4xl font-bold mb-2 text-white">
+          {title}
+        </h1>
+
+        {subtitle && (
+          <p class="text-lg text-gray-200">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </div>
+  ) : (
+    <!-- Fallback: glassmorphism card -->
+    <div
+      class="rounded-xl p-6
+        bg-gradient-to-br
+        from-white/80 via-white/50 to-transparent
+        dark:from-gray-900/80 dark:via-gray-900/50 dark:to-transparent
+        backdrop-blur-md"
+    >
+      {label && (
+        <p class="text-sm text-gray-500 mb-2">
+          {label}
+        </p>
+      )}
+
+      <h1 class="text-3xl md:text-4xl font-bold mb-4">
+        {title}
+      </h1>
+
+      {subtitle && (
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+          {subtitle}
+        </p>
+      )}
+    </div>
+  )}
+</header>

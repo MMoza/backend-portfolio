@@ -24,3 +24,13 @@
 .scroll-mt-28 {
   scroll-margin-top: 7rem;
 }
+
+/* Subtle blue tint for strong text in content sections */
+section p strong {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.dark section p strong {
+  color: #60a5fa;
+}

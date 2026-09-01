@@ -1,5 +1,6 @@
 ---
 import WebProjectLayout from "../../components/WebProjectLayout.astro";
+import ProjectHeader from "../../components/ProjectHeader.astro";
 import TextSection from "../../components/TextSection.astro";
 import ImageRightSection from "../../components/ImageRightSection.astro";
 import ImageLeftSection from "../../components/ImageLeftSection.astro";
@@ -18,16 +19,27 @@ const highlighter = await createHighlighter({
   langs: ["typescript", "astro"]
 });
 
-const highlight = (code: string, language: string) => ({
-  light: highlighter.codeToHtml(code, {
-    lang: language,
-    theme: "github-light"
-  }),
-  dark: highlighter.codeToHtml(code, {
-    lang: language,
-    theme: "github-dark"
-  })
-});
+const highlight = (code: string, language: string) => {
+  try {
+    return {
+      light: highlighter.codeToHtml(code, {
+        lang: language,
+        theme: "github-light"
+      }),
+      dark: highlighter.codeToHtml(code, {
+        lang: language,
+        theme: "github-dark"
+      })
+    };
+  } catch {
+    const escaped = code
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const html = `<pre class="font-mono text-sm leading-relaxed whitespace-pre"><code>${escaped}</code></pre>`;
+    return { light: html, dark: html };
+  }
+};
 
 const codeSection = t.puraVida.sections.find((s) => s.type === "code");
 const highlightedFiles =
@@ -37,38 +49,35 @@ const highlightedFiles =
     highlightedDark: highlight(f.code, f.language).dark
   })) || [];
 
-const sectionsForMenu = t.puraVida.sections.map((s: any) => ({
+// Flatten sections: groups become their children, top-level sections stay
+const flatSections: any[] = [];
+t.puraVida.sections.forEach((section: any) => {
+  if (section.type === "group" && section.children) {
+    flatSections.push(...section.children);
+  } else {
+    flatSections.push(section);
+  }
+});
+
+// Menu uses original structure with groups
+const menuSections = t.puraVida.sections.map((s: any) => ({
   id: s.id,
-  title: s.title
+  title: s.title,
+  type: s.type,
+  children: s.children?.map((c: any) => ({ id: c.id, title: c.title }))
 }));
 ---
 
-<WebProjectLayout sections={sectionsForMenu}>
-  <!-- Hero Header -->
-  <header class="mb-14">
-    <div
-      class="rounded-xl p-6
-        bg-gradient-to-br
-        from-white/80 via-white/50 to-transparent
-        dark:from-gray-900/80 dark:via-gray-900/50 dark:to-transparent
-        backdrop-blur-md"
-    >
-      <p class="text-sm text-gray-500 mb-2">
-        Web Project
-      </p>
+<WebProjectLayout sections={menuSections}>
+  <ProjectHeader
+    label="Web Project"
+    title={t.puraVida.title}
+    subtitle={t.puraVida.subtitle}
+    image="/pura-vida.png"
+  />
 
-      <h1 class="text-3xl md:text-4xl font-bold mb-4">
-        {t.puraVida.title}
-      </h1>
-
-      <p class="text-lg text-gray-600 dark:text-gray-400">
-        {t.puraVida.subtitle}
-      </p>
-    </div>
-  </header>
-
-  <!-- Render sections dynamically -->
-  {t.puraVida.sections.map((section: any) => {
+  <!-- Render flattened sections -->
+  {flatSections.map((section: any) => {
     if (section.type === "text") {
       return <TextSection id={section.id} title={section.title} paragraphs={section.paragraphs} />;
     }

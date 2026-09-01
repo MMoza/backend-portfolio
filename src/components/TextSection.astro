@@ -8,8 +8,6 @@ const { id, title, paragraphs } = Astro.props;
   </h2>
 
   {paragraphs.map((p) => (
-    <p class="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed">
-      {p}
-    </p>
+    <p class="text-gray-600 dark:text-gray-400 mb-3 leading-relaxed" set:html={p} />
   ))}
 </section>

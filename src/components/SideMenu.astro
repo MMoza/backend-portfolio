@@ -3,19 +3,46 @@ const { sections } = Astro.props;
 ---
 
 <nav class="flex flex-col gap-1">
-  {sections.map((section, index) => (
-    <a
-      href={`#${section.id}`}
-      data-section-index={index}
-      class="side-menu-item block px-3 py-2 text-sm rounded-lg border-l-2 border-transparent
-        text-gray-600 dark:text-gray-400
-        hover:bg-gray-50 dark:hover:bg-gray-800/50
-        hover:text-gray-900 dark:hover:text-gray-200
-        transition-all duration-200"
-    >
-      {section.title}
-    </a>
-  ))}
+  {sections.map((section) => {
+    if (section.type === "group" && section.children) {
+      return (
+        <div class="side-menu-group">
+          <span class="side-menu-group-label block px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            {section.title}
+          </span>
+          <div class="flex flex-col gap-0.5 ml-2 border-l border-gray-200 dark:border-gray-700 pl-2">
+            {section.children.map((child) => (
+              <a
+                href={`#${child.id}`}
+                data-section-id={child.id}
+                class="side-menu-item block px-3 py-1.5 text-sm rounded-lg border-l-2 border-transparent
+                  text-gray-600 dark:text-gray-400
+                  hover:bg-gray-50 dark:hover:bg-gray-800/50
+                  hover:text-gray-900 dark:hover:text-gray-200
+                  transition-all duration-200"
+              >
+                {child.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <a
+        href={`#${section.id}`}
+        data-section-id={section.id}
+        class="side-menu-item block px-3 py-2 text-sm rounded-lg border-l-2 border-transparent
+          text-gray-600 dark:text-gray-400
+          hover:bg-gray-50 dark:hover:bg-gray-800/50
+          hover:text-gray-900 dark:hover:text-gray-200
+          transition-all duration-200"
+      >
+        {section.title}
+      </a>
+    );
+  })}
 </nav>
 
 <script>
