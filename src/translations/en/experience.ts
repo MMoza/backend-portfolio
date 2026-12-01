@@ -9,11 +9,46 @@ export const experience = {
 
   experiences: [
     {
+      slug: "finizens",
+      date: "2026 — Present",
+      title: "Senior FullStack Developer at Finizens",
+      description:
+        "FullStack developer with a backend focus at an investment robo-advisor, contributing to solution architecture with Symfony, Angular, MySQL and Docker.",
+      metrics: [
+        {
+          label: "Assets",
+          value: "€659M+",
+          caption: "Managed and advised in 2026"
+        },
+        {
+          label: "Clients",
+          value: "26,080+",
+          caption: "Recognised success"
+        },
+        {
+          label: "Excellence",
+          value: "15",
+          caption: "Awards since 2015"
+        }
+      ],
+      companyName: "Finizens",
+      companyUrl: "https://finizens.com/",
+      logo: "/logos/finizens.svg",
+      logoClass: "h-6",
+      skills: ["Symfony", "Angular", "MySQL", "Architecture", "Docker"],
+      size: "full"
+    },
+    {
       slug: "backend-developer",
-      date: "2023 — Present",
-      title: "FullStack Developer",
+      date: "2024 — 2026",
+      title: "FullStack Developer at MrPlan",
       description:
         "Full-stack developer mainly focused on backend architecture and API integrations.",
+      companyName: "MisterPlan",
+      companyUrl: "https://misterplan.com/es",
+      logo: "/logos/mrplan.webp",
+      logoClass: "h-10",
+      logoInvertInDark: true,
       points: [
         "API integrations with external platforms",
         "Backend development with PHP",

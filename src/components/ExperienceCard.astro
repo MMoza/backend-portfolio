@@ -65,17 +65,63 @@ const langPrefix = lang === "es" ? "/es" : "";
     aria-label={experience.title}
   ></a>
 
+  <!-- Company logo (external link) -->
+  {experience.logo && (
+    <a
+      href={experience.companyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={`absolute top-5 right-5 z-20 inline-flex transition-opacity duration-300 opacity-60 hover:opacity-100 group-hover:opacity-100 ${
+        experience.logoInvertInDark ? "dark:invert" : ""
+      }`}
+      aria-label={`${experience.companyName} — ${
+        lang === "es" ? "abrir sitio web" : "open website"
+      }`}
+    >
+      <img
+        src={experience.logo}
+        alt={experience.companyName}
+        class={`w-auto max-w-28 object-contain ${experience.logoClass ?? "h-7"}`}
+      />
+    </a>
+  )}
+
   <span class="text-xs text-gray-500">
     {experience.date}
   </span>
 
-  <h2 class="experience-title text-lg md:text-xl font-semibold mt-2 mb-3 transition-colors">
+  <h2 class={`experience-title text-lg md:text-xl font-semibold mt-2 mb-3 transition-colors ${
+    experience.logo ? "pr-32" : ""
+  }`}>
     {experience.title}
   </h2>
 
   <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
     {experience.description}
   </p>
+
+  <!-- Company metrics -->
+  {experience.metrics && (
+    <a
+      href={`${langPrefix}/experience/${experience.slug}`}
+      class="relative z-20 grid grid-cols-3 gap-2 mb-4 rounded-lg"
+      aria-label={experience.title}
+    >
+      {experience.metrics.map((metric) => (
+        <div class="group/metric text-center px-2 py-1.5 transition-transform duration-200 hover:-translate-y-0.5">
+          <p class="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 transition-colors group-hover/metric:text-blue-600 dark:group-hover/metric:text-blue-400">
+            {metric.label}
+          </p>
+          <p class="text-sm md:text-base font-semibold text-gray-900 dark:text-gray-100 transition-colors group-hover/metric:text-blue-600 dark:group-hover/metric:text-blue-400">
+            {metric.value}
+          </p>
+          <p class="text-[10px] text-gray-500 dark:text-gray-400 leading-tight transition-colors group-hover/metric:text-blue-600/70 dark:group-hover/metric:text-blue-400/70">
+            {metric.caption}
+          </p>
+        </div>
+      ))}
+    </a>
+  )}
 
   <!-- Key points -->
   {experience.points && (

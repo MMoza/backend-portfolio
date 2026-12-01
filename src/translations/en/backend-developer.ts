@@ -2,24 +2,24 @@ export const backendDeveloper = {
   back: "Back to experience",
 
   header: {
-    period: "May 2023 – Present",
-    title: "FullStack Developer",
+    period: "2024 — 2026",
+    title: "FullStack Developer at MrPlan",
     companyName: "MisterPlan S.L",
     companyUrl: "https://www.mrplan.es",
-    introPart1: "Working as a FullStack developer at ",
+    introPart1: "Worked as a FullStack developer at ",
     introPart2: ", developing SaaS products in the tourism sector including PMS systems, Channel Managers and booking engines managing more than ",
     reservationsPerYear: "2 million reservations per year",
     focus:
-      "My work is mainly focused on backend architecture, integrations and evolution of complex domain systems, while also contributing to the frontend when required. I work daily with PHP, MySQL, Docker and JavaScript within a product-oriented environment where scalability, reliability and maintainability are critical.",
+      "My work was mainly focused on backend architecture, integrations and evolution of complex domain systems, while also contributing to the frontend when required. I worked daily with PHP, MySQL, Docker and JavaScript within a product-oriented environment where scalability, reliability and maintainability were critical.",
     integrations:
-      "The platform integrates with multiple third-party providers across different domains including distribution platforms, electronic invoicing administrations and smart lock systems used by hotels and short-term rentals."
+      "The platform integrated with multiple third-party providers across different domains including distribution platforms, electronic invoicing administrations and smart lock systems used by hotels and short-term rentals."
   },
 
   about: {
     title: "About the role",
     paragraphs: [
-      "I work on backend systems that support business-critical SaaS products used by hotels and tourism companies. The platform processes large amounts of reservations, billing operations and third-party integrations.",
-      "My daily work focuses on evolving legacy systems towards cleaner architectures using principles such as SOLID, Domain Driven Design and Hexagonal Architecture."
+      "I worked on backend systems that supported business-critical SaaS products used by hotels and tourism companies. The platform processed large amounts of reservations, billing operations and third-party integrations.",
+      "My daily work focused on evolving legacy systems towards cleaner architectures using principles such as SOLID, Domain Driven Design and Hexagonal Architecture."
     ]
   },
 

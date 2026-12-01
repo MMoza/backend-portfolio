@@ -2,22 +2,22 @@ export const backendDeveloper = {
   back: "Volver a experiencia",
 
   header: {
-      "period": "Mayo 2023 – Presente",
-      "title": "FullStack Developer",
+      "period": "2024 — 2026",
+      "title": "Desarrollador FullStack en MrPlan",
       "companyName": "MisterPlan S.L",
       "companyUrl": "https://www.mrplan.es",
-      "introPart1": "Trabajo como desarrollador FullStack en ",
-      "introPart2": ", desarrollando productos SaaS en el sector turístico, incluyendo sistemas PMS, Channel Managers y motores de reservas que gestionan más de ",
+      "introPart1": "Trabajé como desarrollador FullStack en ",
+      "introPart2": ", desarrollando productos SaaS en el sector turístico, incluyendo sistemas PMS, Channel Managers y motores de reservas que gestionaban más de ",
       "reservationsPerYear": "2 millones de reservas al año",
-      "focus": "Mi trabajo se centra principalmente en la arquitectura backend, integraciones y evolución de sistemas de dominio complejos, contribuyendo también al frontend cuando es necesario. Trabajo a diario con PHP, MySQL, Docker y JavaScript dentro de un entorno orientado a producto donde la escalabilidad, fiabilidad y mantenibilidad son críticas.",
-      "integrations": "La plataforma se integra con múltiples proveedores externos en diferentes dominios, incluyendo plataformas de distribución, administraciones de facturación electrónica y sistemas de cerraduras inteligentes utilizados por hoteles y alojamientos turísticos."
+      "focus": "Mi trabajo se centró principalmente en la arquitectura backend, integraciones y evolución de sistemas de dominio complejos, contribuyendo también al frontend cuando era necesario. Trabajé a diario con PHP, MySQL, Docker y JavaScript dentro de un entorno orientado a producto donde la escalabilidad, fiabilidad y mantenibilidad eran críticas.",
+      "integrations": "La plataforma se integraba con múltiples proveedores externos en diferentes dominios, incluyendo plataformas de distribución, administraciones de facturación electrónica y sistemas de cerraduras inteligentes utilizados por hoteles y alojamientos turísticos."
     },
 
   about: {
     title: "Acerca del rol",
     paragraphs: [
-      "Trabajo en sistemas backend que soportan productos SaaS críticos para el negocio utilizados por hoteles y empresas turísticas. La plataforma procesa grandes volúmenes de reservas, operaciones de facturación e integraciones con terceros.",
-      "Mi trabajo diario se enfoca en evolucionar sistemas heredados hacia arquitecturas más limpias utilizando principios como SOLID, Domain Driven Design y Arquitectura Hexagonal."
+      "Trabajé en sistemas backend que soportaban productos SaaS críticos para el negocio utilizados por hoteles y empresas turísticas. La plataforma procesaba grandes volúmenes de reservas, operaciones de facturación e integraciones con terceros.",
+      "Mi trabajo diario se enfocó en evolucionar sistemas heredados hacia arquitecturas más limpias utilizando principios como SOLID, Domain Driven Design y Arquitectura Hexagonal."
     ]
   },
 

@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BackLink from "../../components/BackLink.astro";
+import { getLangFromUrl } from "../../i18n/getLang";
+import { getTranslations } from "../../i18n/index";
+
+const lang = getLangFromUrl(Astro.url);
+const t = getTranslations(lang);
+---
+
+<BaseLayout>
+    <article class="max-w-3xl mx-auto">
+        <BackLink href="/experience" label={t.finizens.back} />
+
+        <!-- HEADER -->
+
+        <header class="mb-14">
+            <div class="rounded-xl p-6
+                bg-gradient-to-br
+                from-white/80 via-white/50 to-transparent
+                dark:from-gray-900/80 dark:via-gray-900/50 dark:to-transparent
+                backdrop-blur-md"
+            >
+                <p class="text-sm text-gray-500 mb-2">
+                    {t.finizens.header.period}
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">
+                    {t.finizens.header.title}
+                </h1>
+
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-4">
+                    {t.finizens.header.introBefore}
+                    <strong class="text-blue-600">{t.finizens.header.companyName}</strong>
+                    {t.finizens.header.introAfter}
+                </p>
+
+                <p class="text-gray-600 dark:text-gray-400">
+                    {t.finizens.header.focus}
+                </p>
+            </div>
+        </header>
+
+        <!-- ABOUT -->
+
+        <section class="mb-14">
+            <h2 class="text-xl font-semibold mb-4">
+                {t.finizens.about.title}
+            </h2>
+
+            {
+                t.finizens.about.paragraphs.map((paragraph) => (
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        {paragraph}
+                    </p>
+                ))
+            }
+        </section>
+
+        <!-- SKILLS -->
+
+        <section class="mb-14">
+            <h2 class="text-xl font-semibold mb-6">
+                {t.finizens.skills.title}
+            </h2>
+
+            <div class="flex flex-wrap gap-2">
+                {
+                    t.finizens.skills.items.map((skill) => (
+                        <span class="px-3 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-sm transition hover:bg-blue-100 dark:hover:bg-gray-700">
+                            {skill}
+                        </span>
+                    ))
+                }
+            </div>
+        </section>
+
+        <!-- COMING SOON -->
+
+        <section class="mb-16">
+            <h2 class="text-xl font-semibold mb-6">
+                🚧 {t.finizens.comingSoon.title}
+            </h2>
+
+            <div class="border border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-6
+                bg-gradient-to-br from-blue-500/[0.04] via-white/60 to-transparent
+                dark:from-blue-400/[0.05] dark:via-gray-900/60 dark:to-transparent
+                backdrop-blur-sm"
+            >
+                <p class="text-gray-600 dark:text-gray-400">
+                    {t.finizens.comingSoon.description}
+                </p>
+            </div>
+        </section>
+    </article>
+</BaseLayout>

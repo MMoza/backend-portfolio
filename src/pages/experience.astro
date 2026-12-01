@@ -10,6 +10,12 @@ const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
 
 const experiences = t.experience.experiences;
+
+const getColumnClass = (size: string) => {
+  if (size === "full") return "md:col-span-3";
+  if (size === "large") return "md:col-span-2";
+  return "md:col-span-1";
+};
 ---
 
 <BaseLayout>
@@ -34,7 +40,7 @@ const experiences = t.experience.experiences;
 
   {experiences.map((exp) => (
 
-    <div class={exp.size === "large" ? "md:col-span-2" : "md:col-span-1"}>
+    <div class={getColumnClass(exp.size)}>
       <ExperienceCard experience={exp} />
     </div>
 

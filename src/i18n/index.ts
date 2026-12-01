@@ -31,6 +31,9 @@ import { about as aboutES } from "../translations/es/about";
 import { backendDeveloper as backendDeveloperEN } from "../translations/en/backend-developer";
 import { backendDeveloper as backendDeveloperES } from "../translations/es/backend-developer";
 
+import { finizens as finizensEN } from "../translations/en/finizens";
+import { finizens as finizensES } from "../translations/es/finizens";
+
 import { previousExperience as previousExperienceEN } from "../translations/en/previous-experience";
 import { previousExperience as previousExperienceES } from "../translations/es/previous-experience";
 
@@ -71,6 +74,7 @@ export const translations = {
     contact: contactEN,
     about: aboutEN,
     backendDeveloper: backendDeveloperEN,
+    finizens: finizensEN,
     previousExperience: previousExperienceEN,
     invoicing: invoicingEN,
     channelManager: channelManagerEN,
@@ -94,6 +98,7 @@ export const translations = {
     contact: contactES,
     about: aboutES,
     backendDeveloper: backendDeveloperES,
+    finizens: finizensES,
     previousExperience: previousExperienceES,
     invoicing: invoicingES,
     channelManager: channelManagerES,
