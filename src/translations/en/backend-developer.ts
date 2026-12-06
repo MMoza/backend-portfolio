@@ -2,7 +2,7 @@ export const backendDeveloper = {
   back: "Back to experience",
 
   header: {
-    period: "2024 — 2026",
+    period: "2023 — 2026",
     title: "FullStack Developer at MrPlan",
     companyName: "MisterPlan S.L",
     companyUrl: "https://www.mrplan.es",

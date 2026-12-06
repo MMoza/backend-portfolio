@@ -12,8 +12,10 @@ export const experience = {
       slug: "finizens",
       date: "2026 — Presente",
       title: "Desarrollador Senior FullStack en Finizens",
-      description:
-        "Desarrollador FullStack con foco en backend en un roboadvisor de inversiones, participando en la arquitectura de soluciones con Symfony, Angular, MySQL y Docker.",
+      description: [
+        "Desarrollo y evolución de soluciones Full Stack para una plataforma de inversión digital, con especial foco en backend. Participo en el diseño arquitectónico y desarrollo de soluciones utilizando Symfony y Angular, trabajando con MySQL y Docker.",
+        "Mi trabajo está orientado a construir software robusto, escalable y mantenible, contribuyendo a la evolución tecnológica de la plataforma."
+      ],
       metrics: [
         {
           label: "Activos",
@@ -35,12 +37,12 @@ export const experience = {
       companyUrl: "https://finizens.com/",
       logo: "/logos/finizens.svg",
       logoClass: "h-6",
-      skills: ["Symfony", "Angular", "MySQL", "Arquitectura", "Docker"],
+      skills: ["PHP", "Symfony", "Angular", "MySQL", "Docker", "Arquitectura"],
       size: "full"
     },
     {
       slug: "backend-developer",
-      date: "2024 — 2026",
+      date: "2023 — 2026",
       title: "Desarrollador FullStack en MrPlan",
       description:
         "Desarrollador full-stack principalmente enfocado en arquitectura backend e integraciones de APIs.",

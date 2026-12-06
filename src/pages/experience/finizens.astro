@@ -35,9 +35,13 @@ const t = getTranslations(lang);
                     {t.finizens.header.introAfter}
                 </p>
 
-                <p class="text-gray-600 dark:text-gray-400">
-                    {t.finizens.header.focus}
-                </p>
+                {
+                    t.finizens.header.paragraphs.map((paragraph) => (
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            {paragraph}
+                        </p>
+                    ))
+                }
             </div>
         </header>
 
@@ -57,40 +61,81 @@ const t = getTranslations(lang);
             }
         </section>
 
-        <!-- SKILLS -->
+        <!-- WORK AREAS -->
 
         <section class="mb-14">
             <h2 class="text-xl font-semibold mb-6">
-                {t.finizens.skills.title}
+                {t.finizens.areas.title}
             </h2>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {
-                    t.finizens.skills.items.map((skill) => (
-                        <span class="px-3 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-sm transition hover:bg-blue-100 dark:hover:bg-gray-700">
-                            {skill}
-                        </span>
+                    t.finizens.areas.items.map((area) => (
+                        <div class="border border-gray-200 dark:border-gray-800 rounded-xl p-6 bg-white dark:bg-gray-900 transition-all duration-300 hover:shadow-md hover:-translate-y-1 flex flex-col">
+                            <h3 class="text-lg font-semibold mb-2">
+                                {area.title}
+                            </h3>
+
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                                {area.description}
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-auto">
+                                {area.tags.map((tag) => (
+                                    <span class="text-xs px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
                     ))
                 }
             </div>
         </section>
 
-        <!-- COMING SOON -->
+        <!-- TECH STACK -->
 
-        <section class="mb-16">
+        <section class="mb-14">
             <h2 class="text-xl font-semibold mb-6">
-                🚧 {t.finizens.comingSoon.title}
+                {t.finizens.stack.title}
             </h2>
 
-            <div class="border border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-6
-                bg-gradient-to-br from-blue-500/[0.04] via-white/60 to-transparent
-                dark:from-blue-400/[0.05] dark:via-gray-900/60 dark:to-transparent
-                backdrop-blur-sm"
-            >
-                <p class="text-gray-600 dark:text-gray-400">
-                    {t.finizens.comingSoon.description}
-                </p>
+            <div class="hidden md:grid md:grid-cols-[220px_1fr] gap-4 pb-2 border-b border-gray-200 dark:border-gray-800 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <span>{t.finizens.stack.technologyLabel}</span>
+                <span>{t.finizens.stack.usageLabel}</span>
             </div>
+
+            <div class="divide-y divide-gray-200 dark:divide-gray-800">
+                {
+                    t.finizens.stack.items.map((item) => (
+                        <div class="py-3 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-1 md:gap-4 md:items-center">
+                            <span class="inline-flex w-fit px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-300">
+                                {item.technology}
+                            </span>
+
+                            <span class="text-sm text-gray-600 dark:text-gray-400">
+                                {item.usage}
+                            </span>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EVOLUTION -->
+
+        <section class="mb-16">
+            <h2 class="text-xl font-semibold mb-4">
+                {t.finizens.evolution.title}
+            </h2>
+
+            {
+                t.finizens.evolution.paragraphs.map((paragraph) => (
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">
+                        {paragraph}
+                    </p>
+                ))
+            }
         </section>
     </article>
 </BaseLayout>

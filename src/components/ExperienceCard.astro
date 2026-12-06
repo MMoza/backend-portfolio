@@ -96,9 +96,17 @@ const langPrefix = lang === "es" ? "/es" : "";
     {experience.title}
   </h2>
 
-  <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
-    {experience.description}
-  </p>
+  {Array.isArray(experience.description)
+    ? experience.description.map((paragraph) => (
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          {paragraph}
+        </p>
+      ))
+    : (
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          {experience.description}
+        </p>
+      )}
 
   <!-- Company metrics -->
   {experience.metrics && (
