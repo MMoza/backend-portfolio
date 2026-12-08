@@ -17,6 +17,14 @@ export const projectsPage = {
   },
 
   items: {
+    "auth-package": {
+      title: "php-auth",
+      tagline: "Autenticación para PHP sin depender de un framework.",
+      description:
+        "Core sin dependencias de infraestructura, adaptadores para PDO, Laravel y Symfony, y cliente OpenID Connect con validación completa del ID Token.",
+      highlights: ["5 paquetes", "26 ADRs", "PHPStan max"]
+    },
+
     "reservations-app": {
       title: "Reservas de alojamiento",
       tagline: "Prueba técnica para MisterPlan: API y panel de reservas sin framework.",

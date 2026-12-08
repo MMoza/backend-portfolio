@@ -1,0 +1,441 @@
+---
+import WebProjectLayout from "../../components/WebProjectLayout.astro";
+
+import { getLangFromUrl } from "../../i18n/getLang";
+import { getTranslations } from "../../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const langPrefix = lang === "es" ? "/es" : "";
+const t = getTranslations(lang);
+const p = t.authPackage;
+
+const menuSections = [
+  { id: "inicio", title: p.nav.hero },
+  { id: "que-es", title: p.nav.what },
+  { id: "paquetes", title: p.nav.packages },
+  { id: "flujos", title: p.nav.flows },
+  { id: "arquitectura", title: p.nav.architecture },
+  { id: "seguridad", title: p.nav.security },
+  { id: "calidad", title: p.nav.quality },
+  { id: "estado", title: p.nav.status },
+  { id: "repositorio", title: p.nav.cta }
+];
+
+const canonical = `https://mmoza.github.io${langPrefix}/projects/auth-package`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: p.hero.name,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "PHP",
+  url: p.cta.url,
+  codeRepository: p.cta.url,
+  programmingLanguage: "PHP",
+  license: "https://opensource.org/licenses/MIT",
+  description: p.meta.description,
+  author: {
+    "@type": "Person",
+    name: "Miguel Ángel Moza Barquilla"
+  }
+};
+---
+
+<WebProjectLayout
+  sections={menuSections}
+  backLabel={p.back}
+  title={p.meta.title}
+  socialTitle={p.meta.socialTitle}
+  description={p.meta.description}
+  socialDescription={p.meta.socialDescription}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+
+  <section id="inicio" class="scroll-mt-28 mb-16">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <div class="flex flex-wrap gap-2 mb-5">
+          {p.hero.badges.map((badge) => (
+            <span class="text-xs px-2 py-1 rounded-md border border-blue-500/30 text-blue-600 dark:text-blue-400">
+              {badge}
+            </span>
+          ))}
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-2">
+          {p.hero.name}
+        </h1>
+
+        <p class="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 mb-6">
+          {p.hero.claim}
+        </p>
+
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+          {p.hero.description}
+        </p>
+
+        <a
+          href={p.hero.ctaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-medium hover:opacity-90 transition-opacity"
+        >
+          {p.hero.ctaLabel}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-6">
+        <img
+          src={p.hero.image}
+          alt={p.hero.imageAlt}
+          width="1440"
+          height="900"
+          fetchpriority="high"
+          class="w-full rounded-xl border border-gray-200 dark:border-gray-800"
+        />
+      </div>
+    </div>
+
+    <ul class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-gray-200 dark:border-gray-800">
+      {p.hero.metrics.map((metric) => (
+        <li>
+          <p class="text-2xl md:text-3xl font-semibold text-blue-600 dark:text-blue-400">
+            {metric.value}
+          </p>
+          <p class="text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">
+            {metric.label}
+          </p>
+          <p class="text-[11px] text-gray-500 dark:text-gray-500 mt-0.5">
+            {metric.note}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- QUÉ ES -->
+
+  <section id="que-es" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+      {p.what.title}
+    </h2>
+
+    <div class="space-y-4 max-w-2xl">
+      {p.what.paragraphs.map((paragraph) => (
+        <p
+          class="text-gray-600 dark:text-gray-400 leading-relaxed"
+          set:html={paragraph}
+        />
+      ))}
+    </div>
+
+    <h3 class="text-lg font-semibold mt-8 mb-4">
+      {p.what.notIncludedTitle}
+    </h3>
+
+    <ul class="space-y-2">
+      {p.what.notIncluded.map((item) => (
+        <li class="flex gap-3 text-sm text-gray-600 dark:text-gray-400">
+          <span class="text-gray-400 dark:text-gray-600" aria-hidden="true">—</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- PAQUETES -->
+
+  <section id="paquetes" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      {p.packages.title}
+    </h2>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+      {p.packages.intro}
+    </p>
+
+    <div class="divide-y divide-gray-200 dark:divide-gray-800">
+      {p.packages.items.map((item) => (
+        <div class="py-4 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-1 md:gap-6">
+          <p class="font-mono text-sm font-medium text-blue-600 dark:text-blue-400">
+            {item.name}
+          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            {item.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-6 text-xs text-gray-500 dark:text-gray-500 border-l-2 border-gray-300 dark:border-gray-700 pl-3 py-1 max-w-2xl">
+      {p.packages.note}
+    </p>
+  </section>
+
+  <!-- FLUJOS -->
+
+  <section id="flujos" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      {p.flows.title}
+    </h2>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+      {p.flows.intro}
+    </p>
+
+    <div class="space-y-14">
+      {p.flows.items.map((flow, index) => (
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class={`lg:col-span-5 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+            <h3 class="text-lg font-semibold mb-2">
+              {flow.title}
+            </h3>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
+              {flow.description}
+            </p>
+
+            <ul class="space-y-1">
+              {flow.points.map((point) => (
+                <li class="text-sm text-gray-600 dark:text-gray-400 flex gap-2">
+                  <span class="text-blue-500" aria-hidden="true">•</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {flow.images.length > 0 && (
+            <div class={`lg:col-span-7 space-y-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+              {flow.images.map((image) => (
+                <figure>
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    class={`w-full rounded-xl border border-gray-200 dark:border-gray-800 ${image.imageClass ?? ""}`}
+                  />
+                  {image.caption && (
+                    <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      {image.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ARQUITECTURA -->
+
+  <section id="arquitectura" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      {p.architecture.title}
+    </h2>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+      {p.architecture.intro}
+    </p>
+
+    <ol class="space-y-2">
+      {p.architecture.layers.map((layer, index) => (
+        <li>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 px-5 py-4">
+            <p class="text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              {layer.name}
+            </p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              {layer.detail}
+            </p>
+          </div>
+
+          {index < p.architecture.layers.length - 1 && (
+            <div aria-hidden="true" class="flex justify-center py-1 text-gray-400 dark:text-gray-600">
+              ↓
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+      {p.architecture.diagramCaption}
+    </p>
+
+    <h3 class="text-lg font-semibold mt-12 mb-6">
+      {p.architecture.decisions.title}
+    </h3>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {p.architecture.decisions.items.map((decision) => (
+        <div class="border-l-2 border-blue-500/40 pl-4">
+          <h4 class="font-semibold mb-1">
+            {decision.title}
+          </h4>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            {decision.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SEGURIDAD -->
+
+  <section id="seguridad" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      {p.security.title}
+    </h2>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+      {p.security.intro}
+    </p>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <div>
+        <h3 class="text-lg font-semibold mb-4">
+          {p.security.libraryTitle}
+        </h3>
+
+        <ul class="space-y-3">
+          {p.security.library.map((item) => (
+            <li class="flex gap-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              <span
+                class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"
+                aria-hidden="true"
+              ></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-4">
+          {p.security.integratorTitle}
+        </h3>
+
+        <ul class="space-y-3">
+          {p.security.integrator.map((item) => (
+            <li class="flex gap-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              <span
+                class="mt-2 w-1.5 h-1.5 rounded-full bg-gray-400 dark:bg-gray-600 flex-shrink-0"
+                aria-hidden="true"
+              ></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm text-gray-600 dark:text-gray-400 max-w-2xl">
+      {p.security.note}
+    </p>
+  </section>
+
+  <!-- CALIDAD -->
+
+  <section id="calidad" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      {p.quality.title}
+    </h2>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+      {p.quality.intro}
+    </p>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {p.quality.items.map((item) => (
+        <div class="border-l-2 border-blue-500/40 pl-4">
+          <h3 class="font-semibold mb-1">
+            {item.title}
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            {item.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ESTADO -->
+
+  <section id="estado" class="scroll-mt-28 mb-16">
+    <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+      {p.status.title}
+    </h2>
+
+    <div class="space-y-4 max-w-2xl">
+      {p.status.paragraphs.map((paragraph) => (
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2 mt-8">
+      <div>
+        <h3 class="text-lg font-semibold mb-4">
+          {p.status.pendingTitle}
+        </h3>
+
+        <ul class="space-y-2">
+          {p.status.pending.map((item) => (
+            <li class="flex gap-3 text-sm text-gray-600 dark:text-gray-400">
+              <span class="text-gray-400 dark:text-gray-600" aria-hidden="true">—</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-4">
+          {p.status.limitationsTitle}
+        </h3>
+
+        <ul class="space-y-2">
+          {p.status.limitations.map((item) => (
+            <li class="flex gap-3 text-sm text-gray-600 dark:text-gray-400">
+              <span class="text-gray-400 dark:text-gray-600" aria-hidden="true">—</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+
+  <section id="repositorio" class="scroll-mt-28 mb-8">
+    <div class="rounded-xl border border-blue-500/30 bg-gradient-to-br from-blue-500/[0.06] via-transparent to-transparent px-6 py-10 text-center">
+      <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-gray-100">
+        {p.cta.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-xl mx-auto">
+        {p.cta.description}
+      </p>
+
+      <a
+        href={p.cta.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-medium hover:opacity-90 transition-opacity"
+      >
+        {p.cta.button}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</WebProjectLayout>

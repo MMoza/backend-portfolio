@@ -22,6 +22,16 @@ export const backendProjects: ProjectCardData[] = [
     height: 400
   },
   {
+    slug: "auth-package",
+    date: "2026",
+    tech: ["PHP", "OIDC", "MySQL", "Laravel", "Symfony"],
+    github: "https://github.com/MMoza/auth-package",
+    status: "in_progress",
+    image: "/cards/auth-package.webp",
+    width: 640,
+    height: 400
+  },
+  {
     slug: "architecture-comparison",
     date: "2026",
     tech: ["PHP", "Laravel", "Architecture"],

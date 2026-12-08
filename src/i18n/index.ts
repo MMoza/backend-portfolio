@@ -67,6 +67,9 @@ import { pedales as pedalesES } from "../translations/es/pedales";
 import { reservationsApp as reservationsAppEN } from "../translations/en/reservationsApp";
 import { reservationsApp as reservationsAppES } from "../translations/es/reservationsApp";
 
+import { authPackage as authPackageEN } from "../translations/en/authPackage";
+import { authPackage as authPackageES } from "../translations/es/authPackage";
+
 export const translations = {
   en: {
     home: homeEN,
@@ -91,7 +94,8 @@ export const translations = {
     underConstruction: underConstructionEN,
     puraVida: puraVidaEN,
     pedales: pedalesEN,
-    reservationsApp: reservationsAppEN
+    reservationsApp: reservationsAppEN,
+    authPackage: authPackageEN
   },
 
   es: {
@@ -117,7 +121,8 @@ export const translations = {
     underConstruction: underConstructionES,
     puraVida: puraVidaES,
     pedales: pedalesES,
-    reservationsApp: reservationsAppES
+    reservationsApp: reservationsAppES,
+    authPackage: authPackageES
   }
 };
 
