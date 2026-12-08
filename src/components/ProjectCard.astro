@@ -125,9 +125,25 @@ const statusMap = {
     {project.title}
   </h2>
 
+  {project.tagline && (
+    <p class="text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">
+      {project.tagline}
+    </p>
+  )}
+
   <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 min-h-15">
     {project.description}
   </p>
+
+  {project.highlights && (
+    <ul class="flex flex-wrap gap-1.5 mb-4">
+      {project.highlights.map((highlight) => (
+        <li class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
+          {highlight}
+        </li>
+      ))}
+    </ul>
+  )}
 
   <div class="mt-auto flex items-end justify-between gap-4">
 

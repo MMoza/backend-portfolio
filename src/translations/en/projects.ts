@@ -19,8 +19,10 @@ export const projectsPage = {
   items: {
     "pedales": {
       title: "Pedales",
+      tagline: "Predict every stage, compete with your friends and climb the classification.",
       description:
-        "Fantasy cycling platform: leagues, stage predictions and season classifications. Built with Laravel and React and deployed on Railway."
+        "Fantasy cycling with leagues, stage predictions and season classifications, deployed on Railway.",
+      highlights: ["29 official competitions", "32 unique users", "Laravel + React"]
     },
 
     "architecture-comparison": {
