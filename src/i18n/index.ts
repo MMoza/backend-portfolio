@@ -64,6 +64,9 @@ import { puraVida as puraVidaES } from "../translations/es/puraVida";
 import { pedales as pedalesEN } from "../translations/en/pedales";
 import { pedales as pedalesES } from "../translations/es/pedales";
 
+import { reservationsApp as reservationsAppEN } from "../translations/en/reservationsApp";
+import { reservationsApp as reservationsAppES } from "../translations/es/reservationsApp";
+
 export const translations = {
   en: {
     home: homeEN,
@@ -87,7 +90,8 @@ export const translations = {
     designAntipatterns: designAntipatternsEN,
     underConstruction: underConstructionEN,
     puraVida: puraVidaEN,
-    pedales: pedalesEN
+    pedales: pedalesEN,
+    reservationsApp: reservationsAppEN
   },
 
   es: {
@@ -112,7 +116,8 @@ export const translations = {
     designAntipatterns: designAntipatternsES,
     underConstruction: underConstructionES,
     puraVida: puraVidaES,
-    pedales: pedalesES
+    pedales: pedalesES,
+    reservationsApp: reservationsAppES
   }
 };
 

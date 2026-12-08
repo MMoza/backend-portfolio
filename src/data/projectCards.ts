@@ -12,6 +12,16 @@ export type ProjectCardData = {
 
 export const backendProjects: ProjectCardData[] = [
   {
+    slug: "reservations-app",
+    date: "2026",
+    tech: ["PHP", "Twig", "MySQL", "Vanilla JS", "PHPUnit"],
+    github: "https://github.com/MMoza/reservations-app",
+    status: "finished",
+    image: "/cards/reservations-app.webp",
+    width: 640,
+    height: 400
+  },
+  {
     slug: "architecture-comparison",
     date: "2026",
     tech: ["PHP", "Laravel", "Architecture"],

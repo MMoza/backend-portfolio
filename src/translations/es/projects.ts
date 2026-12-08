@@ -17,6 +17,14 @@ export const projectsPage = {
   },
 
   items: {
+    "reservations-app": {
+      title: "Reservas de alojamiento",
+      tagline: "Prueba técnica para MisterPlan: API y panel de reservas sin framework.",
+      description:
+        "PHP nativo, Twig y JavaScript vanilla con arquitectura hexagonal-lite, máquina de estados y auditoría transaccional.",
+      highlights: ["Sin framework", "36 tests", "PHPUnit"]
+    },
+
     "pedales": {
       title: "Pedales",
       tagline: "Predice cada etapa, compite con tus amigos y sube en la clasificación.",
