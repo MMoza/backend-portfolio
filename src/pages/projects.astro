@@ -3,105 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import BackLink from "../components/BackLink.astro";
 
+import { backendProjects, webProjects, priorityCards } from "../data/projectCards";
+
 import { getLangFromUrl } from "../i18n/getLang";
 import { getTranslations } from "../i18n";
 
 const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
-
-const backendProjects = [
-  {
-    slug: "architecture-comparison",
-    date: "2026",
-    tech: ["PHP", "Laravel", "Architecture"],
-    github: "https://github.com/MMoza/reservations",
-    status: "finished",
-    image: "/arhitecture-lab.png"
-  },
-  {
-    slug: "api-benchmark",
-    date: "2026",
-    tech: ["PHP", "Symfony", "Laravel", "REST", "API"],
-    github: "https://github.com/MMoza/benchmark-api",
-    status: "finished",
-    image: "/api-benchmark.png"
-  },
-  {
-    slug: "patterns-playground",
-    date: "2026",
-    tech: ["PHP", "Design Patterns"],
-    github: "https://github.com/MMoza/design-patterns",
-    status: "upcoming",
-    image: "/patterns.png"
-  },
-  {
-    slug: "randomuser-technical-test",
-    date: "2023",
-    tech: ["PHP", "Ajax", "JQuery"],
-    github: "https://github.com/MMoza/pruebaAjax",
-    status: "finished",
-    image: "/random-user.png"
-  },
-  {
-    slug: "laravel-ddd",
-    date: "2025",
-    tech: ["PHP", "Laravel", "DDD", "Composer"],
-    github: "https://github.com/MMoza/laravel-ddd",
-    status: "finished",
-    image: "/laravel-ddd.png"
-  },
-  {
-    slug: "design-antipatterns",
-    date: "2026",
-    tech: ["PHP", "Software Design", "Best Practices"],
-    github: "https://github.com/MMoza/antipatterns",
-    status: "in_progress",
-    image: "/antipatterns.png"
-  }
-];
-
-const webProjects = [
-  {
-    slug: "pedales",
-    date: "2026",
-    tech: ["Laravel", "React", "TypeScript", "MySQL", "Railway"],
-    website: "https://cycling-fantasy-game-production.up.railway.app/",
-    status: "in_progress",
-    image: "/pedales-hero.webp"
-  },
-  {
-    slug: "pura-vida",
-    date: "2025",
-    tech: ["Astro", "Google Sheets API", "Tailwind"],
-    website: "https://pura-vida-web.vercel.app/",
-    status: "finished",
-    image: "/pura-vida-v2.png"
-  },
-  {
-    slug: "social-drum",
-    date: "2026",
-    tech: ["React", "Laravel", "MIDI", "Web Audio API"],
-    website: "https://drum-trainer-orpin.vercel.app",
-    status: "in_progress",
-    image: "/social-drum-v2.png"
-  },
-  {
-    slug: "mmodula",
-    date: "2025",
-    tech: ["Modular Architecture", "Verifactu", "Blockchain", "HR"],
-    website: "https://mmodula.example.com",
-    status: "in_progress",
-    image: "/mmodula-v2.png"
-  },
-  {
-    slug: "milon-ai",
-    date: "2025",
-    tech: ["Astro", "Prompt API", "Gemini Nano", "AI"],
-    website: "https://milonai.example.com",
-    status: "finished",
-    image: "/milon-ai.png"
-  }
-];
 ---
 
 <BaseLayout>
@@ -144,11 +52,12 @@ const webProjects = [
   <h2 class="text-2xl font-bold mb-6">{t.projects.sections.backend.title}</h2>
   <p class="text-gray-600 dark:text-gray-400 mb-6">{t.projects.sections.backend.description}</p>
   <div class="scroll-section flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory">
-    {backendProjects.map((project) => {
+    {backendProjects.map((project, index) => {
       const translation = t.projects.items[project.slug];
       return (
         <div class="flex-shrink-0 w-80 snap-start">
           <ProjectCard
+            priority={index < priorityCards}
             project={{
               ...project,
               title: translation.title,
@@ -167,11 +76,12 @@ const webProjects = [
   <h2 class="text-2xl font-bold mb-6">{t.projects.sections.web.title}</h2>
   <p class="text-gray-600 dark:text-gray-400 mb-6">{t.projects.sections.web.description}</p>
   <div class="scroll-section flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory">
-    {webProjects.map((project) => {
+    {webProjects.map((project, index) => {
       const translation = t.projects.items[project.slug];
       return (
         <div class="flex-shrink-0 w-80 snap-start">
           <ProjectCard
+            priority={index < priorityCards}
             project={{
               ...project,
               title: translation.title,

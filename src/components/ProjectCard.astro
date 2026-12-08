@@ -1,7 +1,7 @@
 ---
 import { getLangFromUrl } from "../i18n/getLang";
 
-const { project } = Astro.props;
+const { project, priority = false } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const langPrefix = lang === "es" ? "/es" : "";
@@ -79,6 +79,11 @@ const statusMap = {
       <img
         src={project.image}
         alt={project.title}
+        width={project.width}
+        height={project.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+        decoding="async"
         class="absolute top-0 left-0 right-0 w-full h-50 object-cover rounded-t-lg transition-transform duration-300 group-hover:scale-105 origin-top z-0"
       />
 

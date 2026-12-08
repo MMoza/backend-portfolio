@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TechStackCarousel from "../components/TechStackCarousel.astro";
+import { cardImages } from "../data/projectCards";
 import { getLangFromUrl } from "../i18n/getLang";
 import { getTranslations } from "../i18n";
 
@@ -9,6 +10,9 @@ const lang = getLangFromUrl(Astro.url);
 const t = getTranslations(lang);
 const startYear = 2023;
 const yearsExperience = new Date().getFullYear() - startYear;
+
+const langPrefix = lang === "es" ? "/es" : "";
+const projectsHref = `${langPrefix}/projects`;
 ---
 
 <BaseLayout>
@@ -79,6 +83,44 @@ const yearsExperience = new Date().getFullYear() - startYear;
       <TechStackCarousel />
     </div>
   </section>
+
+  <script define:vars={{ projectsHref, cardImages }}>
+    (() => {
+      if (navigator.connection && navigator.connection.saveData) return;
+
+      const done = new Set();
+
+      const prefetch = (url) => {
+        if (done.has(url)) return;
+        done.add(url);
+        fetch(url, { priority: "low" }).catch(() => {});
+      };
+
+      const prefetchImage = (src) => {
+        if (done.has(src)) return;
+        done.add(src);
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+      };
+
+      const run = () => {
+        prefetch(projectsHref);
+        cardImages.forEach(prefetchImage);
+      };
+
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(run, { timeout: 3000 });
+      } else {
+        setTimeout(run, 1500);
+      }
+
+      document.querySelectorAll(`a[href="${projectsHref}"]`).forEach((link) => {
+        link.addEventListener("pointerenter", run, { once: true });
+        link.addEventListener("focus", run, { once: true });
+      });
+    })();
+  </script>
 
   <style>
     @keyframes fadeIn {
