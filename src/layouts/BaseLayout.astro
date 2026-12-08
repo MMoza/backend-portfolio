@@ -3,7 +3,19 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CodeBackground from "../components/CodeBackground.astro";
 import LanguageRedirect from "../components/LanguageRedirect.astro";
+import { getLangFromUrl } from "../i18n/getLang";
 import "../styles/global.css";
+
+const {
+    title = "Miguel Ángel Moza Barquilla",
+    socialTitle = "Miguel Ángel Moza Barquilla | Backend Developer",
+    description = "Backend developer focused on architectural decisions, system integrations and SaaS platforms in the tourism sector.",
+    socialDescription = "Backend developer focused on architecture, integrations and evolving complex domain systems.",
+    canonical = "https://mmoza.github.io",
+    jsonLd
+} = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
 ---
 
 <script>
@@ -17,7 +29,7 @@ import "../styles/global.css";
     }
 </script>
 
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
     <head>
         
         <!-- Google tag (gtag.js) -->
@@ -62,38 +74,27 @@ import "../styles/global.css";
 
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <meta
-            name="description"
-            content="Backend developer focused on architectural decisions, system integrations and SaaS platforms in the tourism sector."
-        />
+        <meta name="description" content={description} />
 
-        <meta
-            property="og:title"
-            content="Miguel Ángel Moza Barquilla | Backend Developer"
-        />
-        <meta
-            property="og:description"
-            content="Backend developer focused on architecture, integrations and evolving complex domain systems."
-        />
+        <meta property="og:title" content={socialTitle} />
+        <meta property="og:description" content={socialDescription} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://mmoza.github.io" />
+        <meta property="og:url" content={canonical} />
         <meta property="og:image" content="/og-image.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="Miguel Ángel Moza Barquilla | Backend Developer"
-        />
-        <meta
-            name="twitter:description"
-            content="Backend developer focused on architecture, integrations and SaaS systems."
-        />
+        <meta name="twitter:title" content={socialTitle} />
+        <meta name="twitter:description" content={socialDescription} />
         <meta name="twitter:image" content="/og-image.png" />
 
-        <link rel="canonical" href="https://mmoza.github.io" />
+        <link rel="canonical" href={canonical} />
         <link rel="icon" href="/public/maletin.png" />
 
-        <title>Miguel Ángel Moza Barquilla</title>
+        <title>{title}</title>
+
+        {jsonLd && (
+            <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        )}
     </head>
 
     <body

@@ -1,0 +1,495 @@
+---
+import WebProjectLayout from "../../components/WebProjectLayout.astro";
+import MetricCard from "../../components/MetricCard.astro";
+
+import { getLangFromUrl } from "../../i18n/getLang";
+import { getTranslations } from "../../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const langPrefix = lang === "es" ? "/es" : "";
+const t = getTranslations(lang);
+const p = t.pedales;
+
+const menuSections = [
+  { id: "inicio", title: p.nav.hero },
+  { id: "origen", title: p.nav.origin },
+  { id: "evolucion", title: p.nav.evolution },
+  { id: "funcionalidades", title: p.nav.features },
+  { id: "arquitectura", title: p.nav.architecture },
+  { id: "resultados", title: p.nav.results },
+  { id: "proximos-pasos", title: p.nav.nextSteps },
+  { id: "probar", title: p.nav.cta }
+];
+
+const canonical = `https://mmoza.github.io${langPrefix}/projects/pedales`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: p.hero.name,
+  alternateName: p.hero.claim,
+  applicationCategory: "SportsApplication",
+  operatingSystem: "Web",
+  url: p.cta.url,
+  description: p.meta.description,
+  author: {
+    "@type": "Person",
+    name: "Miguel Ángel Moza Barquilla"
+  }
+};
+---
+
+<WebProjectLayout
+  sections={menuSections}
+  backLabel={p.back}
+  title={p.meta.title}
+  socialTitle={p.meta.socialTitle}
+  description={p.meta.description}
+  socialDescription={p.meta.socialDescription}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <div class="pedales">
+    <!-- HERO -->
+
+    <section id="inicio" class="scroll-mt-28 mb-16">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <div class="flex flex-wrap gap-2 mb-5">
+            {p.hero.badges.map((badge) => (
+              <span class="text-xs px-2 py-1 rounded-md border border-orange-500/30 text-orange-600 dark:text-orange-400">
+                {badge}
+              </span>
+            ))}
+          </div>
+
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-2">
+            {p.hero.name}
+          </h1>
+
+          <p class="text-xs uppercase tracking-[0.3em] text-gray-500 dark:text-gray-400 mb-6">
+            {p.hero.claim}
+          </p>
+
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+            {p.hero.description}
+          </p>
+
+          <a
+            href={p.hero.ctaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-medium transition-colors"
+          >
+            {p.hero.ctaLabel}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-6">
+          <img
+            src={p.hero.image}
+            alt={p.hero.imageAlt}
+            width="1622"
+            height="970"
+            fetchpriority="high"
+            class="w-full rounded-xl border border-gray-200 dark:border-gray-800 object-cover"
+          />
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-gray-200 dark:border-gray-800">
+        {p.hero.metrics.map((metric) => (
+          <li>
+            <p class="text-2xl md:text-3xl font-semibold text-orange-600 dark:text-orange-400">
+              {metric.value}
+            </p>
+            <p class="text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">
+              {metric.label}
+            </p>
+            <p class="text-[11px] text-gray-500 dark:text-gray-500 mt-0.5">
+              {metric.note}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- ORIGEN -->
+
+    <section id="origen" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">
+        {p.origin.title}
+      </h2>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-4">
+          {p.origin.paragraphs.map((paragraph) => (
+            <p
+              class="text-gray-600 dark:text-gray-400 leading-relaxed"
+              set:html={paragraph}
+            />
+          ))}
+        </div>
+
+        <figure class="lg:col-span-5">
+          <img
+            src={p.origin.image}
+            alt={p.origin.imageAlt}
+            width="780"
+            height="1688"
+            loading="lazy"
+            class="w-full max-w-[260px] mx-auto rounded-xl border border-gray-200 dark:border-gray-800"
+          />
+          <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400 text-center">
+            {p.origin.caption}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- EVOLUCIÓN -->
+
+    <section id="evolucion" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+        {p.evolution.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+        {p.evolution.intro}
+      </p>
+
+      <ol class="relative border-l border-gray-200 dark:border-gray-800 ml-2 space-y-12">
+        {p.evolution.items.map((item) => (
+          <li class="pl-8 relative">
+            <span
+              class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-orange-500 ring-4 ring-orange-500/20"
+              aria-hidden="true"
+            ></span>
+
+            <p class="text-xs uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-1">
+              {item.period}
+            </p>
+
+            <h3 class="text-lg font-semibold mb-2">
+              {item.title}
+            </h3>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              {item.description}
+            </p>
+
+            {item.image ? (
+              <figure>
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={item.width ?? 1440}
+                  height={item.height ?? 900}
+                  loading="lazy"
+                  class={`w-full rounded-xl border border-gray-200 dark:border-gray-800 ${item.imageClass ?? ""}`}
+                />
+                {item.caption && (
+                  <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    {item.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ) : (
+              <p class="text-xs text-gray-500 dark:text-gray-500 border-l-2 border-dashed border-gray-300 dark:border-gray-700 pl-3 py-1">
+                {item.pending}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+
+    <section id="funcionalidades" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+        {p.features.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+        {p.features.intro}
+      </p>
+
+      <div class="space-y-14">
+        {p.features.items.map((feature, index) => (
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div class={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+              <h3 class="text-lg font-semibold mb-2">
+                {feature.title}
+              </h3>
+
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
+                {feature.description}
+              </p>
+
+              <ul class="space-y-1">
+                {feature.points.map((point) => (
+                  <li class="text-sm text-gray-600 dark:text-gray-400 flex gap-2">
+                    <span class="text-orange-500" aria-hidden="true">•</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class={`lg:col-span-6 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+              {feature.image ? (
+                <figure>
+                  <img
+                    src={feature.image}
+                    alt={feature.imageAlt}
+                    width={feature.width ?? 1440}
+                    height={feature.height ?? 900}
+                    loading="lazy"
+                    class={`w-full rounded-xl border border-gray-200 dark:border-gray-800 ${feature.imageClass ?? ""}`}
+                  />
+                  {feature.caption && (
+                    <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      {feature.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ) : (
+                <p class="text-xs text-gray-500 dark:text-gray-500 border-l-2 border-dashed border-gray-300 dark:border-gray-700 pl-3 py-1">
+                  {feature.pending}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA -->
+
+    <section id="arquitectura" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+        {p.architecture.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+        {p.architecture.intro}
+      </p>
+
+      <ol class="space-y-2">
+        {p.architecture.layers.map((layer, index) => (
+          <li>
+            <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-gray-900/70 px-5 py-4">
+              <p class="text-xs uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                {layer.name}
+              </p>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                {layer.detail}
+              </p>
+            </div>
+
+            {index < p.architecture.layers.length - 1 && (
+              <div aria-hidden="true" class="flex justify-center py-1 text-gray-400 dark:text-gray-600">
+                ↓
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+        {p.architecture.diagramCaption}
+      </p>
+
+      <h3 class="text-lg font-semibold mt-12 mb-4">
+        {p.architecture.stack.title}
+      </h3>
+
+      <div class="divide-y divide-gray-200 dark:divide-gray-800">
+        {p.architecture.stack.items.map((item) => (
+          <div class="py-3 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-1 md:gap-4 md:items-center">
+            <span class="inline-flex w-fit px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-xs font-medium text-gray-700 dark:text-gray-300">
+              {item.technology}
+            </span>
+
+            <span class="text-sm text-gray-600 dark:text-gray-400">
+              {item.usage}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="text-lg font-semibold mt-12 mb-6">
+        {p.architecture.decisions.title}
+      </h3>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {p.architecture.decisions.items.map((decision) => (
+          <div class="border-l-2 border-orange-500/40 pl-4">
+            <h4 class="font-semibold mb-1">
+              {decision.title}
+            </h4>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              {decision.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-8 text-sm text-gray-600 dark:text-gray-400">
+        {p.architecture.quality}
+      </p>
+    </section>
+
+    <!-- RESULTADOS -->
+
+    <section id="resultados" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+        {p.results.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl">
+        {p.results.intro}
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        {p.results.metrics.map((metric) => (
+          <MetricCard
+            value={metric.value}
+            label={metric.label}
+            description={metric.description}
+            accent="orange"
+            size="lg"
+          />
+        ))}
+      </div>
+
+      <div class="mt-8 space-y-4">
+        {p.results.paragraphs.map((paragraph) => (
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS PASOS -->
+
+    <section id="proximos-pasos" class="scroll-mt-28 mb-16">
+      <h2 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+        {p.nextSteps.title}
+      </h2>
+
+      <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
+        {p.nextSteps.intro}
+      </p>
+
+      <ul class="space-y-10">
+        {p.nextSteps.items.map((item) => (
+          <li class="flex gap-3">
+            <span
+              class="mt-2 w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0"
+              aria-hidden="true"
+            ></span>
+
+            <div class="flex-1 min-w-0">
+              <h3 class="font-semibold mb-2">
+                {item.title}
+              </h3>
+
+              <div class="space-y-3">
+                {item.paragraphs.map((paragraph) => (
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              {item.groups && (
+                <div class="grid gap-6 sm:grid-cols-2 mt-5">
+                  {item.groups.map((group) => (
+                    <div>
+                      <p class="text-xs uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-2">
+                        {group.name} · {group.competitions.length}
+                      </p>
+
+                      <ul class="space-y-1">
+                        {group.competitions.map((competition) => (
+                          <li class="text-sm text-gray-600 dark:text-gray-400 flex justify-between gap-3">
+                            <span>{competition.name}</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-500 whitespace-nowrap">
+                              {competition.date}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {item.image && (
+                <figure class="mt-5">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={item.width ?? 1440}
+                    height={item.height ?? 900}
+                    loading="lazy"
+                    class={`w-full rounded-xl border border-gray-200 dark:border-gray-800 ${item.imageClass ?? ""}`}
+                  />
+                  {item.caption && (
+                    <figcaption class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                      {item.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+
+              {item.note && (
+                <p class="mt-4 text-xs text-gray-500 dark:text-gray-500">
+                  {item.note}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- CTA -->
+
+    <section id="probar" class="scroll-mt-28 mb-8">
+      <div class="rounded-xl border border-orange-500/30 bg-gradient-to-br from-orange-500/[0.06] via-transparent to-transparent px-6 py-10 text-center">
+        <h2 class="text-2xl font-bold mb-3 text-gray-900 dark:text-gray-100">
+          {p.cta.title}
+        </h2>
+
+        <p class="text-gray-600 dark:text-gray-400 mb-6 max-w-xl mx-auto">
+          {p.cta.description}
+        </p>
+
+        <a
+          href={p.cta.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-medium transition-colors"
+        >
+          {p.cta.button}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</WebProjectLayout>
+
+<style is:global>
+  .pedales section p strong {
+    color: #ea580c;
+  }
+
+  .dark .pedales section p strong {
+    color: #fb923c;
+  }
+</style>

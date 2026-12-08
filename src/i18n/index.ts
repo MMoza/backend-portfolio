@@ -61,6 +61,9 @@ import { underConstruction as underConstructionES } from "../translations/es/und
 import { puraVida as puraVidaEN } from "../translations/en/puraVida";
 import { puraVida as puraVidaES } from "../translations/es/puraVida";
 
+import { pedales as pedalesEN } from "../translations/en/pedales";
+import { pedales as pedalesES } from "../translations/es/pedales";
+
 export const translations = {
   en: {
     home: homeEN,
@@ -83,7 +86,8 @@ export const translations = {
     laravelDDD: laravelDDDEN,
     designAntipatterns: designAntipatternsEN,
     underConstruction: underConstructionEN,
-    puraVida: puraVidaEN
+    puraVida: puraVidaEN,
+    pedales: pedalesEN
   },
 
   es: {
@@ -107,7 +111,8 @@ export const translations = {
     laravelDDD: laravelDDDES,
     designAntipatterns: designAntipatternsES,
     underConstruction: underConstructionES,
-    puraVida: puraVidaES
+    puraVida: puraVidaES,
+    pedales: pedalesES
   }
 };
 

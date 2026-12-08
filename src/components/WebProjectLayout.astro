@@ -3,10 +3,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import BackLink from "../components/BackLink.astro";
 import SideMenu from "./SideMenu.astro";
 
-const { sections, backHref = "/projects", children } = Astro.props;
+const {
+  sections,
+  backHref = "/projects",
+  backLabel,
+  title,
+  socialTitle,
+  description,
+  socialDescription,
+  canonical,
+  jsonLd
+} = Astro.props;
 ---
 
-<BaseLayout>
+<BaseLayout
+  title={title}
+  socialTitle={socialTitle}
+  description={description}
+  socialDescription={socialDescription}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
   <div class="flex gap-8 lg:gap-12 max-w-6xl mx-auto">
     <!-- Side Menu - hidden on mobile, sticky on desktop -->
     <aside class="hidden lg:block w-52 xl:w-64 flex-shrink-0">
@@ -17,7 +34,7 @@ const { sections, backHref = "/projects", children } = Astro.props;
 
     <!-- Main Content -->
     <article class="flex-1 min-w-0">
-      <BackLink href={backHref} />
+      <BackLink href={backHref} label={backLabel} />
       <slot />
     </article>
   </div>
